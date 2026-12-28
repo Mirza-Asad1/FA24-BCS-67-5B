@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as FixMatePalette.background, so opening the app has no white flash. -->
+    <color name="fixmate_background">#131B19</color>
+    <color name="fixmate_amber">#F4C45C</color>
+</resources>

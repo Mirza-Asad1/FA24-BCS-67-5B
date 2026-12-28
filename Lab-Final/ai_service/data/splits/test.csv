@@ -1,0 +1,181 @@
+text,label,language,source
+"hi, water is leaking from the pipe in my office. how much will it cost?",plumber,en,synthetic
+"Hello, darwaze ka lock kharab hai drawing room mein. It started yesterday.",carpenter,mixed,synthetic
+"Salam, sofa wooden frame is broken in the guest room since 2 days.",carpenter,en,synthetic
+"Salam, fulsh kaam nahi kar raha dukaan mein. Aaj hi koi bhej dein.",plumber,ur,synthetic
+water leaking from the pipe near the electric meter in the kitchen snice 2 days.,plumber,en,synthetic
+need to fix a broken chair in the kitchen,carpenter,mixed,synthetic
+"assalam o alaikum, bathroom wooden door is swollen from water upstairs",carpenter,mixed,synthetic
+"Salam, water tank is overflowing.",plumber,en,synthetic
+earthing ka masla hai. Kal subah aa sakte hain?,electrician,ur,synthetic
+"Hi, UPS wiring needs checking in the guest room. How much will it cost?",electrician,en,synthetic
+"please help, dresing table mirror frame is loose upstairs. need help urgently.",carpenter,en,synthetic
+"Bhai, water is leaking from the pipe in the bedroom 2 din se.",plumber,mixed,synthetic
+"Please help, AC thori dair baad band ho jata hai lounge mein. How much will it cost?",acTechnician,mixed,synthetic
+Urgent: plug garm ho jata hai,electrician,mixed,synthetic
+"Salam, AC ki service karwani hai",acTechnician,ur,synthetic
+"Salam, switch board is sparkig upstairs since 2 days.",electrician,en,synthetic
+"Bhai, kabza dheela ho gaya hai. Kitne paise lagenge?",carpenter,ur,synthetic
+"Salam, AC garam hawa de raha hai",acTechnician,ur,synthetic
+AC remote works but unit shows error and no cooling in the drawing room please jaldi.,acTechnician,mixed,synthetic
+"salam, door maes a squeaking noise.",carpenter,en,synthetic
+Daraz phans gaya hai bedroom mein. Aaj hi koi bhej dein.,carpenter,ur,synthetic
+"Sir, water motor is not pumping water 2 din se.",plumber,mixed,synthetic
+urgent: ac reomte works but unit shows error and no cooling in the bedroom. how much will it cost?,acTechnician,en,synthetic
+"plaese help, door is not closing properly at my shop please check.",carpenter,en,synthetic
+Urgent: socket near the kitchen sink is sparking in my office since 2 days.,electrician,en,synthetic
+"Please help, door swelled and got stuck after rain. How much will it cost?",carpenter,en,synthetic
+"hi, ac needs service and cleaning at my shop. need help urgently.",acTechnician,en,synthetic
+"Sir, pankha nahi chal raha 2 din se.",electrician,ur,synthetic
+board se jale ki boo aa rahi hai. can someone come tomorrow morning?,electrician,mixed,synthetic
+"plese help, need a chandelier installed upstairs since 2 days.",electrician,en,synthetic
+"salam, naya pankha lagwana hai lounge mein",electrician,ur,synthetic
+"Sir, flush kaam nahi kar raha drawing room mein. Kal se masla hai.",plumber,ur,synthetic
+"Hello, voltage is fluctuating. Can someone come tomorrow morning?",electrician,en,synthetic
+"Salam, the tap keeps dripping in the lounge please check.",plumber,en,synthetic
+"Assalam o alaikum, geyser garam pani nahi de raha. Jaldi kisi ko bhej dein.",plumber,ur,synthetic
+"Assalam o alaikum, darwaze ka handle naya lagwana hai drawing room mein 2 din se.",carpenter,ur,synthetic
+"Bhai, bijli ka meter wala taar dheela hai lounge mein please jaldi.",electrician,ur,synthetic
+"Bhai, naali se badboo aa rahi hai. Aaj hi koi bhej dein.",plumber,ur,synthetic
+"Hello, voltage is fluctuating in the lounge. Please send someone today.",electrician,en,synthetic
+"Hi, geyser is not hetaing water in the lounge.",plumber,en,synthetic
+Urgent: voltage is fluctuating in the drawing room. Can someone come tomorrow morning?,electrician,en,synthetic
+water tank is overflowing,plumber,en,synthetic
+"Hello, need a curtain rod installed sice 2 days.",carpenter,en,synthetic
+"Sir, AC compressor is not starting. Kal se masla hai.",acTechnician,mixed,synthetic
+ac ki service karwani hai. need help urgently.,acTechnician,mixed,synthetic
+Darwaza band nahi ho raha kitchen mein 2 din se.,carpenter,ur,synthetic
+barish ke baad darwaza phool gaya hai dukaan mein since 2 days.,carpenter,mixed,synthetic
+Kitchen sink is blocked in the drawing room please check.,plumber,en,synthetic
+"sir, ac ka compressor start nahi ho raha lounge mein. kitne paise lagenge?",acTechnician,ur,synthetic
+Urgent: wooden floor plank is loose in the kitchen. Please send someone today.,carpenter,en,synthetic
+flush tank keeps running at my shop. need help urgently.,plumber,en,synthetic
+"Salam, LED panel light stopped working in the drawing room. Please send someone today.",electrician,en,synthetic
+"Please help, bathtub drain is slow upstairs. Please send someone today.",plumber,en,synthetic
+AC is blowing warm air upstairs. It started yesterday.,acTechnician,en,synthetic
+ceiling fan is making noise and running slow in my office,electrician,en,synthetic
+"Salam, water is seeping through the wall at my shop. Jaldi kisi ko bhej dein.",plumber,mixed,synthetic
+"Salam, need to shift the AC to anohter room in the lounge.",acTechnician,en,synthetic
+"salam, ups wiring needs checking in the drawing room.",electrician,en,synthetic
+door hinge is loose in my office,carpenter,en,synthetic
+"please help, need a split ac installed in the bedroom. it started yesterday.",acTechnician,en,synthetic
+AC outdoor unit is not starting in the kitchen since 2 days.,acTechnician,en,synthetic
+AC error code show kar raha hai drawing room mein. Kitne paise lagenge?,acTechnician,ur,synthetic
+"Salam, darz phans gaya hai. Kal se masla hai.",carpenter,ur,synthetic
+commode se pani leak ho raha hai. Aaj hi koi bhej dein.,plumber,ur,synthetic
+"Bhai, AC error code show kar raha hai kitchen mein. Kitne paise lagenge?",acTechnician,ur,synthetic
+exhaust fan motor is not running at my shop. Please send someone today.,electrician,en,synthetic
+"bhai, naya nalka lagwana hai drawing room mein",plumber,ur,synthetic
+"hello, washbasin is leaking underneath in the guest room. it started yesterday.",plumber,en,synthetic
+"Salam, sirf ek kamre ki bijli chali jati hai 2 din se.",electrician,ur,synthetic
+"Sir, AC ka outdoor unit nahi chal raha dukaan mein. Kitne paise lagenge?",acTechnician,ur,synthetic
+"sir, ac se pani tapak raha hai. kitne paise lagenge?",acTechnician,ur,synthetic
+"Assalam o alaikum, need a new door handle upstairs. Kal se masla hai.",carpenter,mixed,synthetic
+darwaze ka lock kharba hai dukaan mein. Need help urgently.,carpenter,mixed,synthetic
+"Please help, AC smells bad when turned on. Can someone come tomorrow morning?",acTechnician,en,synthetic
+"Hello, drain is clogged at my shop please check.",plumber,en,synthetic
+"Please help, burning smell from the wires in the lounge. It started yesterday.",electrician,en,synthetic
+water tank is overflowing. How much will it cost?,plumber,en,synthetic
+"hello, wiring jal gayi hai upar wale kamre mein.",electrician,mixed,synthetic
+motor pani nahi utha rahi upar wale kare mein. kitne paise lagenge?,plumber,ur,synthetic
+"Hello, deemak ne laki kha li hai bedroom mein since 2 days.",carpenter,mixed,synthetic
+Urgent: inverter AC is showing an error code in the bedroom.,acTechnician,en,synthetic
+"Salam, lakri ki khirki kharab ho gayi hai kitchen mein. Kitne paise lagenge?",carpenter,ur,synthetic
+socket mein current aa raha hai lounge mein please check.,electrician,mixed,synthetic
+Urgent: board se jalne ki boo aa rahi hai drawng room mein.,electrician,mixed,synthetic
+"Hi, need a split AC installed. It startd yesterday.",acTechnician,en,synthetic
+"Hello, gutter band hai bedroom mein.",plumber,mixed,synthetic
+"Salam, need to shift the AC to another room at my shop. Can someone come tomorrow morning?",acTechnician,en,synthetic
+the tap keeps dripping in the kitchen. Kal se masla hai.,plumber,mixed,synthetic
+"Salam, water is dripping from the AC indoor unit upstairs. It started yesterday.",acTechnician,en,synthetic
+"Please help, need a split AC installed in the guest room. Need help urgently.",acTechnician,en,synthetic
+AC lagwana hai.,acTechnician,mixed,synthetic
+"Salam, need a new door handle. How much will it cost?",carpenter,en,synthetic
+"Hello, kitchen sink is blocked since 2 days.",plumber,en,synthetic
+"hi, bed frame is broken in the lounge please check.",carpenter,en,synthetic
+"Please help, shower head is broken",plumber,en,synthetic
+voltage upar neeche ho raha hai drawing room mein. kal se masla hai.,electrician,ur,synthetic
+Urgent: termites damaged the wood in the bedroom. Need help urgently.,carpenter,en,synthetic
+ac doosre kamre mein sihft karna hai. kitne paise lagenge?,acTechnician,ur,synthetic
+AC ki cooling bohat kam hai dukaan mein,acTechnician,ur,synthetic
+naya pankha lagwana hai dukaan mein 2 din se.,electrician,ur,synthetic
+"please help, db box has a burning smell in the drawing room.",electrician,en,synthetic
+darwaza awaz krta hai kitchen mein. Aaj hi koi bhej dein.,carpenter,ur,synthetic
+"please help, switch board is sparking in the drawing room",electrician,en,synthetic
+"please help, ac outdoor unit is not starting in the guest room. can someone come tomorrow morning?",acTechnician,en,synthetic
+barish ke baad darwaza phool gaya hai. Kal se masla hai.,carpenter,ur,synthetic
+ceiling fan is making noise and running slow upstairs,electrician,en,synthetic
+water meter connection is leaking. How much will it cost?,plumber,en,synthetic
+"Please help, earthing ka masla hai upar wale kamre mein since 2 days.",electrician,mixed,synthetic
+"bhai, darwaza band nahi ho raha bedroom mein. kitne paise lagenge?",carpenter,ur,synthetic
+"Hello, aadhay ghar ki ligth gayi hui hai. It started yesterday.",electrician,mixed,synthetic
+need complete new wiring upstairs since 2 days.,electrician,en,synthetic
+Dressing table mirror frame is loose. Need help urgently.,carpenter,en,synthetic
+Urgent: water motor is not pumping water in the bedroom.,plumber,en,synthetic
+"Bhai, breaker keeps tripping in the guest room. Aaj hi koi bhej dein.",electrician,mixed,synthetic
+"Please help, toilet flush is not working at my shop.",plumber,en,synthetic
+Urgent: need a new door handle in the drawing room.,carpenter,en,synthetic
+"salam, ups ki wiring check karwani hai kitchen mein please check.",electrician,mixed,synthetic
+Urgent: dressing table mirror farme is loose at my shop please check.,carpenter,en,synthetic
+"sir, tanki overflow ho rahi hai drawing room mein. kal se masla hai.",plumber,ur,synthetic
+ice is forming on the ac pipes in the lounge. need help urgently.,acTechnician,en,synthetic
+"assalam o alaikum, darwaza awaz karta hai upar wale kamre mein. jaldi kisi ko bhej dein.",carpenter,ur,synthetic
+ac is not cooling in the lounge,acTechnician,mixed,synthetic
+"Salam, AC is blowing warm air in the kitchen",acTechnician,en,synthetic
+"Bhai, AC thori dair baad band ho jata hai upar wale kamre mein. Aaj hi koi bhej dein.",acTechnician,ur,synthetic
+"salam, want a custom bookshelf made please check.",carpenter,en,synthetic
+"Bhai, lakri ki khirki kharab ho gayi hai bedroom mein please jaldi.",carpenter,ur,synthetic
+Geyser ka pilot nahi jal raha lounge mein. Jaldi kisi ko bhej dein.,plumber,ur,synthetic
+"Assalam o alaikum, voltage upar neeche ho raha hai bedroom mein. Aaj hi koi bhej dein.",electrician,ur,synthetic
+"Salam, commode is leaking at the base in my office please check.",plumber,en,synthetic
+"Hello, barish ke baad darwaa phool gaya hai upar wale kamre mein",carpenter,mixed,synthetic
+"Assalam o alaikum, nalkon mein pani nahi aa raha drawing room mein. Kal se masla hai.",plumber,ur,synthetic
+water is dripping from the ceiling under the bathroom.,plumber,en,synthetic
+AC chalane par badboo aati hai bedroom mein,acTechnician,ur,synthetic
+"salam, ac needs a gas refill since 2 days.",acTechnician,en,synthetic
+water motor is not pumping water. How much will it cost?,plumber,en,synthetic
+"Salam, water from the AC is falling on the wall upstairs. How much will it cost?",acTechnician,en,synthetic
+AC se pani tapak raha hai lounge mein. Jaldi kisi ko bhej dein.,acTechnician,ur,synthetic
+"Bhai, naye shelf lagwaen hain. Kal se masla hai.",carpenter,ur,synthetic
+drain is clogged. jaldi kisi ko bhej dein.,plumber,mixed,synthetic
+the tap keeps dripping in the lounge. How much will it cost?,plumber,en,synthetic
+"Salam, door hinge is loose in the lounge. It started yesterday.",carpenter,en,synthetic
+bathroom exhaust fan is not working in the lounge. please send someone today.,electrician,en,synthetic
+"sir, need complte new wiring upstairs. jaldi kisi ko bhej dein.",electrician,mixed,synthetic
+"please help, water tank is overflowing. please send someone today.",plumber,en,synthetic
+"Salam, AC PCB card is damaged. Need help urgently.",acTechnician,en,synthetic
+"Hello, tube light keeps flickering in the drawing room please check.",electrician,en,synthetic
+need a split AC installed. How much will it cost?,acTechnician,en,synthetic
+"Please help, kitchen drawer runner broke in the lounge",carpenter,en,synthetic
+toilet flush is not working in the drawing room please check.,plumber,en,synthetic
+need to fix a broken chair at my shop. need help urgently.,carpenter,en,synthetic
+"salam, want to install a ceiling fan at my shop. it started yesterday.",electrician,en,synthetic
+"assalam o alaikum, ac ki gas khatam ho gayi hai bedroom mein. kal se masla hai.",acTechnician,ur,synthetic
+"Please help, kicthen sink is blocked in my office. It started yesterday.",plumber,en,synthetic
+Water is dripping from the ceiling under the bahtroom at my shop. It started yesterday.,plumber,en,synthetic
+"Salam, darwaze ka lock kharab hai dukaan mein",carpenter,ur,synthetic
+"hello, voltage upar neeche ho raha hai drawing room mein please check.",electrician,mixed,synthetic
+"Salam, naya nalka lagwana hai dukaan mein. Kal se masla hai.",plumber,ur,synthetic
+"hi, fuse has blown in my office. please send someone today.",electrician,en,synthetic
+drawer is stuck at my shop. how much will it cost?,carpenter,en,synthetic
+need a new door handle in the bedroom. need help urgently.,carpenter,en,synthetic
+"Sir, vltage is fluctuating in the drawing room. Kitne paise lagenge?",electrician,mixed,synthetic
+"Sir, AC capacitor needs replacement at my shop. Kal se masla hai.",acTechnician,mixed,synthetic
+"Salam, AC ka outdoor unit nahi chal raha. How much will it cost?",acTechnician,mixed,synthetic
+door frame near the switch baord is broken,carpenter,en,synthetic
+"Salam, naya nalka lagwana hai bedroom mein. Kal se masla hai.",plumber,ur,synthetic
+"assalam o alaikum, sink band ho gaya hai lounge mein. kitne pise lagenge?",plumber,ur,synthetic
+"Hi, geyser room light switch is broken in the drawing room. Can someone come tomorrow morning?",electrician,en,synthetic
+ac chalane par badboo aati hai kitchen mein. please send someone today.,acTechnician,mixed,synthetic
+A pipe has burst in the kitchen. Can someone come tomorrow morning?,plumber,en,synthetic
+"sir, table hil rahi hai bedroom mein. aaj hi koi bhej dein.",carpenter,ur,synthetic
+"salam, tube light jal bujh rahi hai. jaldi kisi ko bhej dein.",electrician,ur,synthetic
+almari ka darwaza toot gaya drawing room mein. Kal se masla hai.,carpenter,ur,synthetic
+Urgent: kitchen cabinets need repair in the guest room.,carpenter,en,synthetic
+"Hello, need a chandelier installed",electrician,en,synthetic
+"hi, ac capacitor needs replacement upstairs. please send someone today.",acTechnician,en,synthetic
+"Assalam o alaikum, AC garam hawa de raha hai bedroom mein 2 din se.",acTechnician,ur,synthetic
+"Salam, breaker baar baar trip ho raha hai drawing room mein. Aaj hi koi bhej dein.",electrician,ur,synthetic
+board se jalne ki boo aa rahi hai,electrician,mixed,synthetic
+"hello, ac filter needs cleaning. it started yesterday.",acTechnician,en,synthetic
+"Salam, AC fan is not spinning in the kitchen",acTechnician,en,synthetic

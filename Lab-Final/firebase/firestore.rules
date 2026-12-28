@@ -1,0 +1,628 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Admins are listed in `admins`, which only the project owner can edit, in
+    // the Firebase console. No app or signed-in user can add one.
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // The log entry that an admin saves in the same batch as each change.
+    function newLog() {
+      return getAfter(/databases/$(database)/documents/admin_audit_logs/$(request.resource.data.lastAuditId)).data;
+    }
+
+    function isLoggedByAdmin() {
+      return isAdmin()
+        && !exists(/databases/$(database)/documents/admin_audit_logs/$(request.resource.data.lastAuditId))
+        && newLog().adminId == request.auth.uid;
+    }
+
+    function adminChange(type, id, keys) {
+      return isLoggedByAdmin()
+        && newLog().entityType == type && newLog().entityId == id
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(keys.concat(['lastAuditId']));
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // The caller's signed token proves what Firebase Auth has verified, so a
+    // client can never mark its own email as verified without it.
+    function emailVerifiedByAuth() {
+      return request.auth.token.get('email_verified', false) == true;
+    }
+
+    // A complete Pakistani mobile number that is not obviously made up. The
+    // app repeats these checks in lib/core/utils/pk_phone.dart.
+    function validPhone(phone) {
+      return phone.matches('^[+]923[0-57][0-9]{8}$')
+        && !phone.matches('.*(0000000|1111111|2222222|3333333|4444444|5555555|6666666|7777777|8888888|9999999|0123456|1234567|2345678|3456789|9876543|8765432|7654321|6543210)$');
+    }
+
+    // The number is reserved for the caller once the current batch is saved.
+    function reservesPhone(phone) {
+      return validPhone(phone)
+        && getAfter(/databases/$(database)/documents/phone_numbers/$(phone)).data.userId == request.auth.uid;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // Unchanged, or activated once the email is verified.
+    function validStatusChange() {
+      return request.resource.data.accountStatus == resource.data.accountStatus
+        || (resource.data.accountStatus == 'pendingVerification'
+          && request.resource.data.accountStatus == 'active'
+          && request.resource.data.emailVerified == true);
+    }
+
+    // Looks at the user record as it will be after the current batch.
+    function isActiveProvider(userId) {
+      let user = getAfter(/databases/$(database)/documents/users/$(userId)).data;
+      return user.role == 'provider' && user.accountStatus == 'active'
+        && user.emailVerified == true;
+    }
+
+    function bookingBefore(id) {
+      return get(/databases/$(database)/documents/bookings/$(id)).data;
+    }
+
+    // The booking as it will be after the current batch.
+    function bookingAfter(id) {
+      return getAfter(/databases/$(database)/documents/bookings/$(id)).data;
+    }
+
+    function isParty(b) {
+      return request.auth.uid == b.customerId || request.auth.uid == b.providerId;
+    }
+
+    function occupies(status) {
+      return status in ['confirmed', 'providerArrived', 'inProgress'];
+    }
+
+    // A verified, active customer, booking with their own name and phone.
+    function isBookingCustomer(b) {
+      let user = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return user.role == 'customer' && user.accountStatus == 'active'
+        && b.customerId == request.auth.uid
+        && b.customerName == user.fullName && b.customerPhone == user.phone;
+    }
+
+    // A listed provider, named and categorised as in their public profile.
+    function isBookableProvider(b) {
+      let profile = get(/databases/$(database)/documents/provider_profiles/$(b.providerId)).data;
+      return profile.isListed == true && b.providerName == profile.displayName
+        && b.categoryId == profile.categoryId;
+    }
+
+    match /admins/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
+    // Phones that receive this user's notifications. Only the server reads them.
+    match /device_tokens/{token} {
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'platform', 'updatedAt'])
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow read: if false;
+    }
+
+    // One account per phone number. The document ID is the number.
+    match /phone_numbers/{phone} {
+      // Free numbers and one's own can be looked up, never who has another.
+      allow get: if signedIn()
+        && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && validPhone(phone)
+        && request.resource.data.keys().hasOnly(['userId'])
+        && request.resource.data.userId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.phone == phone;
+      // Freed only when its owner moves to another number.
+      allow delete: if signedIn()
+        && (resource == null || (resource.data.userId == request.auth.uid
+          && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.phone != phone));
+    }
+
+    // Users: private phone/email protected; owner & admin may read.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.role in ['customer', 'provider']
+        && request.resource.data.id == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accountStatus == 'pendingVerification'
+        && request.resource.data.emailVerified == false
+        && request.resource.data.phoneVerified == false
+        && request.resource.data.warningCount == 0
+        && reservesPhone(request.resource.data.phone);
+      allow update: if isOwner(userId)
+        && changedKeys().hasOnly(['fullName', 'phone', 'city', 'address',
+          'initials', 'photoTag', 'updatedAt', 'emailVerified',
+          'accountStatus'])
+        && (request.resource.data.emailVerified == false || emailVerifiedByAuth())
+        && (request.resource.data.phone == resource.data.phone
+          || reservesPhone(request.resource.data.phone))
+        && validStatusChange();
+      // Nobody can be made active before their email is verified.
+      allow update: if adminChange('user', userId, ['accountStatus', 'updatedAt'])
+        && request.resource.data.accountStatus in ['active', 'suspended',
+          'rejected', 'pendingVerification']
+        && (request.resource.data.accountStatus != 'active'
+          || resource.data.emailVerified == true);
+      allow update: if addsConfirmedWarning();
+
+      // One warning, for a no-show report confirmed in the same batch.
+      function addsConfirmedWarning() {
+        let id = newLog().entityId;
+        let before = get(/databases/$(database)/documents/no_show_reports/$(id)).data;
+        let after = getAfter(/databases/$(database)/documents/no_show_reports/$(id)).data;
+        return adminChange('no_show_report', id, ['warningCount', 'updatedAt'])
+          && request.resource.data.warningCount == resource.data.warningCount + 1
+          && before.reportedUserId == userId && before.warningIssuedAt == null
+          && after.reviewStatus == 'confirmed' && after.warningIssuedAt != null;
+      }
+    }
+
+    // Public provider discovery profile (strictly excludes phone number!)
+    match /provider_profiles/{providerId} {
+      // Customers only see providers whose account is active and verified.
+      allow read: if isOwner(providerId) || isAdmin()
+        || (signedIn() && resource.data.isListed == true);
+      // Ratings and job counts come from completed bookings, never the provider.
+      allow create: if isOwner(providerId)
+        && request.resource.data.userId == providerId
+        && request.resource.data.isListed == false
+        && request.resource.data.ratingAggregate == 0
+        && request.resource.data.reviewCount == 0
+        && request.resource.data.completedJobsCount == 0;
+      allow update: if isOwner(providerId)
+        && !changedKeys().hasAny(['userId', 'ratingAggregate', 'reviewCount',
+          'completedJobsCount', 'lastReviewId', 'lastCompletedBookingId'])
+        && (request.resource.data.isListed == false
+          || resource.data.isListed == true
+          || isActiveProvider(providerId));
+      // One finished booking adds exactly one completed job.
+      allow update: if isOwner(providerId) && countsOneJob(providerId);
+      // One new review moves the average by exactly that review.
+      allow update: if signedIn() && countsOneReview(providerId);
+      // Suspending a provider hides them, and reactivating shows them again.
+      allow update: if adminChange('user', providerId, ['isListed'])
+        && request.resource.data.isListed == isActiveProvider(providerId);
+
+      function countsOneJob(providerId) {
+        let id = request.resource.data.lastCompletedBookingId;
+        return changedKeys().hasOnly(['completedJobsCount', 'lastCompletedBookingId'])
+          && request.resource.data.completedJobsCount == resource.data.completedJobsCount + 1
+          && bookingBefore(id).providerId == providerId
+          && bookingBefore(id).status == 'inProgress'
+          && bookingAfter(id).status == 'completed';
+      }
+
+      function countsOneReview(providerId) {
+        let id = request.resource.data.lastReviewId;
+        let review = getAfter(/databases/$(database)/documents/reviews/$(id)).data;
+        let old = resource.data;
+        let now = request.resource.data;
+        return changedKeys().hasOnly(['ratingAggregate', 'reviewCount', 'lastReviewId'])
+          && !exists(/databases/$(database)/documents/reviews/$(id))
+          && review.customerId == request.auth.uid
+          && review.providerId == providerId
+          && now.reviewCount == old.reviewCount + 1
+          && math.abs(now.ratingAggregate * now.reviewCount
+            - (old.ratingAggregate * old.reviewCount + review.rating)) < 0.001;
+      }
+    }
+
+    // Weekly schedule and unavailable dates, needed to pick a booking slot
+    match /provider_availability/{providerId} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(providerId)
+        && request.resource.data.providerId == providerId;
+    }
+
+    // Private contact reveal doc — readable only by customer who has a booking with provider
+    match /provider_contacts/{providerId} {
+      allow read: if isOwner(providerId) || isAdmin()
+        || (signedIn() && exists(/databases/$(database)/documents/booking_links/$(request.auth.uid + '_' + providerId)));
+      allow create, update: if isOwner(providerId)
+        && request.resource.data.keys().hasOnly(['providerId', 'phone'])
+        && request.resource.data.providerId == providerId
+        && request.resource.data.phone == getAfter(/databases/$(database)/documents/users/$(providerId)).data.phone;
+    }
+
+    // Proof that a customer has sent this provider a request
+    match /booking_links/{linkId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.customerId == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['customerId', 'providerId', 'bookingId'])
+        && request.resource.data.customerId == request.auth.uid
+        && linkId == request.auth.uid + '_' + request.resource.data.providerId
+        && bookingAfter(request.resource.data.bookingId).customerId == request.auth.uid
+        && bookingAfter(request.resource.data.bookingId).providerId == request.resource.data.providerId;
+      allow delete: if false;
+    }
+
+    // Times a provider is taken, without saying by whom
+    match /busy_slots/{bookingId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && validSlot(bookingAfter(bookingId));
+      allow delete: if signedIn() && isParty(bookingAfter(bookingId))
+        && !occupies(bookingAfter(bookingId).status);
+
+      function validSlot(b) {
+        let slot = request.resource.data;
+        return isParty(b) && occupies(b.status)
+          && slot.keys().hasOnly(['providerId', 'start', 'end'])
+          && slot.providerId == b.providerId
+          && slot.start == b.preferredStart
+          && slot.end == b.preferredStart + duration.value(b.durationEstimateMinutes, 'm');
+      }
+    }
+
+    // Saved addresses strictly private to their owner
+    match /service_addresses/{addressId} {
+      allow read, delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid;
+    }
+
+    // Strictly four initial categories
+    match /service_categories/{categoryId} {
+      allow read: if true;
+      allow create, update: if isLoggedByAdmin()
+        && categoryId in ['electrician', 'plumber', 'acTechnician', 'carpenter']
+        && newLog().entityType == 'service_category' && newLog().entityId == categoryId
+        && request.resource.data.keys().hasOnly(['id', 'name', 'description', 'active', 'lastAuditId'])
+        && request.resource.data.id == categoryId
+        && request.resource.data.active is bool
+        && request.resource.data.description.size() <= 500;
+      allow delete: if false;
+    }
+
+    // Bookings are written by the two parties' apps. Every allowed step is
+    // listed here with the exact fields it may change.
+    match /bookings/{bookingId} {
+      allow read: if (signedIn() && isParty(resource.data)) || isAdmin();
+      allow create: if signedIn() && validRequest(request.resource.data)
+        && isBookingCustomer(request.resource.data)
+        && isBookableProvider(request.resource.data);
+      allow update: if signedIn()
+        && ((request.auth.uid == resource.data.providerId && providerStep())
+          || (request.auth.uid == resource.data.customerId && customerStep())
+          || (isParty(resource.data) && sharedStep()));
+      allow delete: if false;
+
+      function validRequest(b) {
+        return b.id == bookingId
+          && b.keys().hasOnly(['id', 'bookingCode', 'customerId', 'customerName',
+            'customerPhone', 'providerId', 'providerName', 'categoryId',
+            'description', 'photoNotes', 'notes', 'specialInstructions',
+            'addressSnapshot', 'areaLabel', 'preferredStart',
+            'durationEstimateMinutes', 'estimatedTravelChargePkr', 'urgent',
+            'status', 'expiresAt', 'checkInStatus', 'providerArrivedAt',
+            'customerConfirmedArrivalAt', 'arrivalDisputeReason', 'startedAt',
+            'completedAt', 'cancelledById', 'cancellationReason',
+            'acceptedPricePkr', 'acceptedProposalId', 'rescheduleRequest',
+            'createdAt', 'updatedAt'])
+          && b.status == 'pendingProviderResponse'
+          && b.checkInStatus == 'notArrived'
+          && b.acceptedPricePkr == null && b.acceptedProposalId == null
+          && b.rescheduleRequest == null && b.completedAt == null
+          && b.startedAt == null && b.providerArrivedAt == null
+          && b.preferredStart > request.time
+          && b.preferredStart < request.time + duration.value(31, 'd')
+          && b.expiresAt > request.time
+          && b.expiresAt < request.time + duration.value(25, 'h')
+          && b.durationEstimateMinutes is int
+          && b.durationEstimateMinutes > 0 && b.durationEstimateMinutes <= 720
+          && b.bookingCode is string && b.bookingCode.size() <= 20
+          && b.description is string && b.description.size() >= 10
+          && b.description.size() <= 2000
+          && b.addressSnapshot is string && b.addressSnapshot.size() >= 5
+          && b.addressSnapshot.size() <= 500
+          && b.areaLabel is string && b.areaLabel.size() <= 200
+          && b.notes is string && b.notes.size() <= 2000
+          && b.specialInstructions is string && b.specialInstructions.size() <= 2000
+          && b.photoNotes is list && b.photoNotes.size() <= 10;
+      }
+
+      function moves(from, to, keys) {
+        return resource.data.status in from
+          && request.resource.data.status == to
+          && changedKeys().hasOnly(keys.concat(['status', 'updatedAt']));
+      }
+
+      function hasSlotAfter() {
+        return existsAfter(/databases/$(database)/documents/busy_slots/$(bookingId));
+      }
+
+      function providerStep() {
+        let now = request.resource.data;
+        return (moves(['pendingProviderResponse'], 'confirmed', [])
+            && request.time < resource.data.expiresAt && hasSlotAfter())
+          || (moves(['pendingProviderResponse'], 'rejected', ['cancellationReason'])
+            && now.cancellationReason is string)
+          || (moves(['confirmed'], 'providerArrived', ['checkInStatus', 'providerArrivedAt'])
+            && now.checkInStatus == 'providerReportedArrived')
+          || moves(['confirmed', 'providerArrived'], 'inProgress', ['startedAt', 'providerArrivedAt'])
+          || (moves(['inProgress'], 'completed', ['completedAt']) && !hasSlotAfter());
+      }
+
+      function customerStep() {
+        return answersArrival() || acceptsPrice();
+      }
+
+      function answersArrival() {
+        return changedKeys().hasOnly(['checkInStatus', 'customerConfirmedArrivalAt',
+            'arrivalDisputeReason', 'updatedAt'])
+          && resource.data.checkInStatus == 'providerReportedArrived'
+          && request.resource.data.checkInStatus in ['customerConfirmed', 'disputedByCustomer'];
+      }
+
+      // The price must be the total of a proposal accepted in the same batch.
+      function acceptsPrice() {
+        let id = request.resource.data.acceptedProposalId;
+        let before = get(/databases/$(database)/documents/price_proposals/$(id)).data;
+        let after = getAfter(/databases/$(database)/documents/price_proposals/$(id)).data;
+        return changedKeys().hasOnly(['acceptedPricePkr', 'acceptedProposalId', 'updatedAt'])
+          && before.bookingId == bookingId
+          && before.status == 'pending' && after.status == 'accepted'
+          && request.resource.data.acceptedPricePkr == before.serviceVisitPkr
+            + before.laborWorkPkr + before.travelChargePkr - before.discountAmountPkr;
+      }
+
+      function sharedStep() {
+        return cancels() || asksReschedule() || answersReschedule();
+      }
+
+      function cancels() {
+        return moves(['pendingProviderResponse', 'confirmed', 'providerArrived'],
+            'cancelled', ['cancelledById', 'cancellationReason', 'rescheduleRequest'])
+          && request.resource.data.cancelledById == request.auth.uid
+          && request.resource.data.cancellationReason.size() >= 5
+          && request.resource.data.cancellationReason.size() <= 1000
+          && !hasSlotAfter();
+      }
+
+      function canReschedule() {
+        return resource.data.status in ['pendingProviderResponse', 'confirmed'];
+      }
+
+      function asksReschedule() {
+        let ask = request.resource.data.rescheduleRequest;
+        return canReschedule()
+          && changedKeys().hasOnly(['rescheduleRequest', 'updatedAt'])
+          && ask.proposedById == request.auth.uid && ask.status == 'pending'
+          && ask.proposedStart > request.time
+          && ask.proposedStart < request.time + duration.value(31, 'd')
+          && ask.reason.size() <= 1000;
+      }
+
+      // Only the other party may answer, and only with the proposed time.
+      function answersReschedule() {
+        let old = resource.data.rescheduleRequest;
+        let now = request.resource.data.rescheduleRequest;
+        return canReschedule() && old != null && old.status == 'pending'
+          && old.proposedById != request.auth.uid
+          && now.diff(old).affectedKeys().hasOnly(['status', 'respondedAt'])
+          && ((now.status == 'declined'
+              && changedKeys().hasOnly(['rescheduleRequest', 'updatedAt']))
+            || (now.status == 'accepted'
+              && changedKeys().hasOnly(['rescheduleRequest', 'preferredStart', 'updatedAt'])
+              && request.resource.data.preferredStart == old.proposedStart
+              && (resource.data.status != 'confirmed'
+                || getAfter(/databases/$(database)/documents/busy_slots/$(bookingId)).data.start
+                  == old.proposedStart)));
+      }
+    }
+
+    // Records below carry both party IDs, so each party can list their own.
+    function isParticipant() {
+      return (signedIn() && request.auth.uid in resource.data.participants) || isAdmin();
+    }
+
+    function namesParties(data) {
+      let b = bookingAfter(data.bookingId);
+      return isParty(b) && data.participants == [b.customerId, b.providerId];
+    }
+
+    match /booking_events/{eventId} {
+      allow read: if isParticipant();
+      allow create: if signedIn() && namesParties(request.resource.data)
+        && request.resource.data.actorId == request.auth.uid
+        && request.resource.data.summary.size() <= 1500;
+      allow update, delete: if false;
+    }
+
+    match /price_proposals/{proposalId} {
+      allow read: if isParticipant();
+      allow create: if signedIn() && namesParties(request.resource.data)
+        && validProposal(request.resource.data);
+      // The provider may only withdraw it, the customer may only answer it.
+      allow update: if signedIn()
+        && changedKeys().hasOnly(['status', 'respondedAt'])
+        && resource.data.status == 'pending'
+        && ((resource.data.providerId == request.auth.uid
+            && request.resource.data.status == 'superseded')
+          || (bookingBefore(resource.data.bookingId).customerId == request.auth.uid
+            && (request.resource.data.status == 'rejected'
+              || (request.resource.data.status == 'accepted'
+                && bookingAfter(resource.data.bookingId).acceptedProposalId == proposalId))));
+      allow delete: if false;
+
+      function amount(value) {
+        return value is int && value >= 0 && value <= 10000000;
+      }
+
+      function validProposal(p) {
+        return p.providerId == request.auth.uid
+          && bookingAfter(p.bookingId).providerId == request.auth.uid
+          && bookingAfter(p.bookingId).status in ['pendingProviderResponse',
+            'confirmed', 'providerArrived', 'inProgress']
+          && p.status == 'pending' && p.respondedAt == null
+          && amount(p.serviceVisitPkr) && amount(p.laborWorkPkr)
+          && amount(p.travelChargePkr) && amount(p.discountAmountPkr)
+          && p.serviceVisitPkr + p.laborWorkPkr + p.travelChargePkr > p.discountAmountPkr
+          && p.note.size() <= 1000;
+      }
+    }
+
+    // Only a cash record by the provider, once per booking, for the price the
+    // customer accepted. Digital payments need a verified server webhook.
+    function validCashRecord(data, bookingId) {
+      let b = bookingBefore(bookingId);
+      return data.bookingId == bookingId && b.providerId == request.auth.uid
+        && data.method == 'cash' && b.acceptedPricePkr > 0
+        && data.amountPkr == b.acceptedPricePkr;
+    }
+
+    match /payments/{bookingId} {
+      allow read: if isParticipant();
+      allow create: if signedIn() && namesParties(request.resource.data)
+        && validCashRecord(request.resource.data, bookingId)
+        && request.resource.data.status == 'recordedCash'
+        && request.resource.data.payerId == request.resource.data.participants[0]
+        && request.resource.data.payeeId == request.auth.uid
+        && existsAfter(/databases/$(database)/documents/receipts/$(bookingId));
+      allow update, delete: if false;
+    }
+
+    match /receipts/{bookingId} {
+      allow read: if isParticipant();
+      allow create: if signedIn() && namesParties(request.resource.data)
+        && validCashRecord(request.resource.data, bookingId)
+        && existsAfter(/databases/$(database)/documents/payments/$(bookingId));
+      allow update, delete: if false;
+    }
+
+    match /provider_portfolio/{itemId} {
+      allow read: if signedIn();
+      allow create, delete: if signedIn() && (request.resource == null ? resource.data.providerId == request.auth.uid : request.resource.data.providerId == request.auth.uid);
+      allow update: if isAdmin();
+    }
+
+    match /discounts/{discountId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.providerId == request.auth.uid;
+      allow update: if isAdmin() || (signedIn() && resource.data.providerId == request.auth.uid);
+    }
+
+    match /favorites/{favId} {
+      // One document per customer, with the customer's own ID.
+      allow read, delete: if isOwner(favId);
+      allow create, update: if isOwner(favId)
+        && request.resource.data.customerId == favId;
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if signedIn();
+      // One per completed booking: the review has the booking's ID.
+      allow create: if signedIn() && validReview(request.resource.data);
+      allow update: if isAdmin();
+      allow delete: if false;
+
+      function validReview(r) {
+        let b = bookingBefore(reviewId);
+        return r.id == reviewId && r.bookingId == reviewId
+          && b.status == 'completed' && b.customerId == request.auth.uid
+          && r.customerId == request.auth.uid && r.customerName == b.customerName
+          && r.providerId == b.providerId
+          && r.rating is int && r.rating >= 1 && r.rating <= 5
+          && r.comment.size() <= 2000 && r.moderationStatus == 'approved'
+          && getAfter(/databases/$(database)/documents/provider_profiles/$(b.providerId)).data.lastReviewId == reviewId;
+      }
+    }
+
+    match /notifications/{notifId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn() && resource.data.userId == request.auth.uid
+        && changedKeys().hasOnly(['readAt']);
+      // Only from one party of a booking to the other, about that booking.
+      allow create: if signedIn() && validNotice(request.resource.data);
+      // Results of an admin decision.
+      allow create: if isAdmin() && noticeFields(request.resource.data)
+        && request.resource.data.type in ['warningIssued', 'accountStatusChanged',
+          'platformNotice', 'disputeUpdate', 'noShowReport'];
+      allow delete: if false;
+
+      function noticeFields(n) {
+        return n.id == notifId && n.readAt == null
+          && n.keys().hasOnly(['id', 'userId', 'type', 'title', 'body',
+            'relatedEntityId', 'readAt', 'createdAt'])
+          && n.title.size() <= 200 && n.body.size() <= 5000;
+      }
+
+      function validNotice(n) {
+        let b = bookingAfter(n.relatedEntityId);
+        return isParty(b) && n.userId in [b.customerId, b.providerId]
+          && n.userId != request.auth.uid && n.readAt == null
+          && n.keys().hasOnly(['id', 'userId', 'type', 'title', 'body',
+            'relatedEntityId', 'readAt', 'createdAt'])
+          && !(n.type in ['warningIssued', 'accountStatusChanged',
+            'platformNotice', 'disputeUpdate'])
+          && n.title.size() <= 200 && n.body.size() <= 1500;
+      }
+    }
+
+    match /complaints_disputes/{disputeId} {
+      allow read: if (signedIn() && resource.data.reporterId == request.auth.uid) || isAdmin();
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid
+        && isParty(bookingBefore(request.resource.data.bookingId))
+        && request.resource.data.description.size() <= 3000
+        && request.resource.data.status == 'open'
+        && request.resource.data.adminResolution == null;
+      allow update: if adminChange('dispute', disputeId,
+        ['status', 'adminResolution', 'resolvedAt']);
+    }
+
+    match /no_show_reports/{reportId} {
+      allow read: if (signedIn() && resource.data.reporterId == request.auth.uid) || isAdmin();
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid
+        && isParty(bookingBefore(request.resource.data.bookingId))
+        // The report must be about the other person of that booking.
+        && request.resource.data.reportedUserId != request.auth.uid
+        && request.resource.data.reportedUserId in [
+          bookingBefore(request.resource.data.bookingId).customerId,
+          bookingBefore(request.resource.data.bookingId).providerId]
+        && request.resource.data.reason.size() <= 3000
+        && request.resource.data.reviewStatus == 'submitted'
+        && request.resource.data.adminFinding == null
+        && request.resource.data.warningIssuedAt == null;
+      allow update: if adminChange('no_show_report', reportId,
+          ['reviewStatus', 'adminFinding', 'warningIssuedAt'])
+        && (resource.data.warningIssuedAt == null
+          || request.resource.data.warningIssuedAt == resource.data.warningIssuedAt);
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow read: if isAdmin();
+      // Every admin action is logged in the admin's own name, for good.
+      allow create: if isAdmin() && request.resource.data.id == logId
+        && request.resource.data.adminId == request.auth.uid
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 5
+        && request.resource.data.reason.size() <= 3000;
+      allow update, delete: if false;
+    }
+
+    match /system_settings/{docId} {
+      allow read: if signedIn();
+      allow create, update: if docId == 'policy' && isLoggedByAdmin()
+        && newLog().entityType == 'settings' && newLog().entityId == 'system_policy';
+      allow delete: if false;
+    }
+  }
+}

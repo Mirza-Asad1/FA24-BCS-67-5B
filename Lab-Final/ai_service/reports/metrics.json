@@ -1,0 +1,1140 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-20T21:17:46+00:00",
+  "sklearn_version": "1.10.0",
+  "seed": 42,
+  "dataset": {
+    "file": "data/fixmate_service_requests.csv",
+    "type": "synthetic",
+    "rows": 1200,
+    "class_counts": {
+      "acTechnician": 300,
+      "carpenter": 300,
+      "electrician": 300,
+      "plumber": 300
+    },
+    "language_counts": {
+      "en": 588,
+      "mixed": 257,
+      "ur": 355
+    },
+    "split_sizes": {
+      "train": 840,
+      "validation": 180,
+      "test": 180
+    },
+    "split_class_counts": {
+      "train": {
+        "acTechnician": 210,
+        "carpenter": 210,
+        "electrician": 210,
+        "plumber": 210
+      },
+      "validation": {
+        "acTechnician": 45,
+        "carpenter": 45,
+        "electrician": 45,
+        "plumber": 45
+      },
+      "test": {
+        "acTechnician": 45,
+        "carpenter": 45,
+        "electrician": 45,
+        "plumber": 45
+      }
+    },
+    "challenge_set": {
+      "file": "data/challenge_set.csv",
+      "type": "hand-written",
+      "rows": 60
+    }
+  },
+  "baselines": {
+    "dummy_most_frequent": {
+      "validation": {
+        "n": 180,
+        "accuracy": 0.25,
+        "macro_precision": 0.0625,
+        "macro_recall": 0.25,
+        "macro_f1": 0.1,
+        "weighted_f1": 0.1,
+        "per_class": {
+          "electrician": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          },
+          "plumber": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          },
+          "acTechnician": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1-score": 0.4,
+            "support": 45
+          },
+          "carpenter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ]
+          ]
+        }
+      },
+      "test": {
+        "n": 180,
+        "accuracy": 0.25,
+        "macro_precision": 0.0625,
+        "macro_recall": 0.25,
+        "macro_f1": 0.1,
+        "weighted_f1": 0.1,
+        "per_class": {
+          "electrician": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          },
+          "plumber": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          },
+          "acTechnician": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1-score": 0.4,
+            "support": 45
+          },
+          "carpenter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 45
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ],
+            [
+              0,
+              0,
+              45,
+              0
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "n": 60,
+        "accuracy": 0.25,
+        "macro_precision": 0.0625,
+        "macro_recall": 0.25,
+        "macro_f1": 0.1,
+        "weighted_f1": 0.1,
+        "per_class": {
+          "electrician": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 15
+          },
+          "plumber": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 15
+          },
+          "acTechnician": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1-score": 0.4,
+            "support": 15
+          },
+          "carpenter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 15
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "dummy_stratified": {
+      "validation": {
+        "n": 180,
+        "accuracy": 0.1944,
+        "macro_precision": 0.1953,
+        "macro_recall": 0.1944,
+        "macro_f1": 0.1943,
+        "weighted_f1": 0.1943,
+        "per_class": {
+          "electrician": {
+            "precision": 0.25,
+            "recall": 0.2222,
+            "f1-score": 0.2353,
+            "support": 45
+          },
+          "plumber": {
+            "precision": 0.2083,
+            "recall": 0.2222,
+            "f1-score": 0.2151,
+            "support": 45
+          },
+          "acTechnician": {
+            "precision": 0.1765,
+            "recall": 0.2,
+            "f1-score": 0.1875,
+            "support": 45
+          },
+          "carpenter": {
+            "precision": 0.1463,
+            "recall": 0.1333,
+            "f1-score": 0.1395,
+            "support": 45
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              10,
+              9,
+              14,
+              12
+            ],
+            [
+              10,
+              10,
+              14,
+              11
+            ],
+            [
+              9,
+              15,
+              9,
+              12
+            ],
+            [
+              11,
+              14,
+              14,
+              6
+            ]
+          ]
+        }
+      },
+      "test": {
+        "n": 180,
+        "accuracy": 0.2167,
+        "macro_precision": 0.2164,
+        "macro_recall": 0.2167,
+        "macro_f1": 0.2159,
+        "weighted_f1": 0.2159,
+        "per_class": {
+          "electrician": {
+            "precision": 0.2,
+            "recall": 0.1778,
+            "f1-score": 0.1882,
+            "support": 45
+          },
+          "plumber": {
+            "precision": 0.1667,
+            "recall": 0.1778,
+            "f1-score": 0.172,
+            "support": 45
+          },
+          "acTechnician": {
+            "precision": 0.2549,
+            "recall": 0.2889,
+            "f1-score": 0.2708,
+            "support": 45
+          },
+          "carpenter": {
+            "precision": 0.2439,
+            "recall": 0.2222,
+            "f1-score": 0.2326,
+            "support": 45
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              8,
+              13,
+              13,
+              11
+            ],
+            [
+              14,
+              8,
+              11,
+              12
+            ],
+            [
+              8,
+              16,
+              13,
+              8
+            ],
+            [
+              10,
+              11,
+              14,
+              10
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "n": 60,
+        "accuracy": 0.2667,
+        "macro_precision": 0.2628,
+        "macro_recall": 0.2667,
+        "macro_f1": 0.261,
+        "weighted_f1": 0.261,
+        "per_class": {
+          "electrician": {
+            "precision": 0.2222,
+            "recall": 0.1333,
+            "f1-score": 0.1667,
+            "support": 15
+          },
+          "plumber": {
+            "precision": 0.2941,
+            "recall": 0.3333,
+            "f1-score": 0.3125,
+            "support": 15
+          },
+          "acTechnician": {
+            "precision": 0.2222,
+            "recall": 0.2667,
+            "f1-score": 0.2424,
+            "support": 15
+          },
+          "carpenter": {
+            "precision": 0.3125,
+            "recall": 0.3333,
+            "f1-score": 0.3226,
+            "support": 15
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "electrician",
+            "plumber",
+            "acTechnician",
+            "carpenter"
+          ],
+          "matrix": [
+            [
+              2,
+              6,
+              3,
+              4
+            ],
+            [
+              2,
+              5,
+              6,
+              2
+            ],
+            [
+              3,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              5,
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "model_selection": {
+    "criterion": "highest validation macro F1, ties broken by lowest validation log loss",
+    "grid": [
+      {
+        "features": "word",
+        "C": 0.5,
+        "val_macro_f1": 0.9889,
+        "val_accuracy": 0.9889,
+        "val_log_loss": 0.6739
+      },
+      {
+        "features": "word",
+        "C": 1.0,
+        "val_macro_f1": 0.9889,
+        "val_accuracy": 0.9889,
+        "val_log_loss": 0.4774
+      },
+      {
+        "features": "word",
+        "C": 2.0,
+        "val_macro_f1": 0.9889,
+        "val_accuracy": 0.9889,
+        "val_log_loss": 0.3229
+      },
+      {
+        "features": "word",
+        "C": 5.0,
+        "val_macro_f1": 0.9944,
+        "val_accuracy": 0.9944,
+        "val_log_loss": 0.1866
+      },
+      {
+        "features": "word",
+        "C": 10.0,
+        "val_macro_f1": 0.9944,
+        "val_accuracy": 0.9944,
+        "val_log_loss": 0.1223
+      },
+      {
+        "features": "word+char",
+        "C": 0.5,
+        "val_macro_f1": 1.0,
+        "val_accuracy": 1.0,
+        "val_log_loss": 0.4532
+      },
+      {
+        "features": "word+char",
+        "C": 1.0,
+        "val_macro_f1": 1.0,
+        "val_accuracy": 1.0,
+        "val_log_loss": 0.3055
+      },
+      {
+        "features": "word+char",
+        "C": 2.0,
+        "val_macro_f1": 1.0,
+        "val_accuracy": 1.0,
+        "val_log_loss": 0.2014
+      },
+      {
+        "features": "word+char",
+        "C": 5.0,
+        "val_macro_f1": 1.0,
+        "val_accuracy": 1.0,
+        "val_log_loss": 0.1147
+      },
+      {
+        "features": "word+char",
+        "C": 10.0,
+        "val_macro_f1": 1.0,
+        "val_accuracy": 1.0,
+        "val_log_loss": 0.076
+      }
+    ],
+    "chosen": {
+      "features": "word+char",
+      "C": 10.0
+    }
+  },
+  "model": {
+    "name": "TF-IDF + Logistic Regression",
+    "features": "word+char",
+    "C": 10.0,
+    "trained_on": "train split only (validation used for selection, test used once)",
+    "validation": {
+      "n": 180,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "electrician": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "plumber": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "acTechnician": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "carpenter": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "electrician",
+          "plumber",
+          "acTechnician",
+          "carpenter"
+        ],
+        "matrix": [
+          [
+            45,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            45,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            45,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            45
+          ]
+        ]
+      }
+    },
+    "test": {
+      "n": 180,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "electrician": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "plumber": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "acTechnician": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        },
+        "carpenter": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "electrician",
+          "plumber",
+          "acTechnician",
+          "carpenter"
+        ],
+        "matrix": [
+          [
+            45,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            45,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            45,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            45
+          ]
+        ]
+      }
+    },
+    "challenge": {
+      "n": 60,
+      "accuracy": 0.8833,
+      "macro_precision": 0.8912,
+      "macro_recall": 0.8833,
+      "macro_f1": 0.8847,
+      "weighted_f1": 0.8847,
+      "per_class": {
+        "electrician": {
+          "precision": 0.8235,
+          "recall": 0.9333,
+          "f1-score": 0.875,
+          "support": 15
+        },
+        "plumber": {
+          "precision": 0.8125,
+          "recall": 0.8667,
+          "f1-score": 0.8387,
+          "support": 15
+        },
+        "acTechnician": {
+          "precision": 0.9286,
+          "recall": 0.8667,
+          "f1-score": 0.8966,
+          "support": 15
+        },
+        "carpenter": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1-score": 0.9286,
+          "support": 15
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "electrician",
+          "plumber",
+          "acTechnician",
+          "carpenter"
+        ],
+        "matrix": [
+          [
+            14,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            13,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "low_confidence": {
+    "threshold": 0.5,
+    "validation_table": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": null
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 1.0,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": null
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.9944,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.9889,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.9778,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.9389,
+        "accuracy_when_confident": 1.0,
+        "accuracy_when_flagged_low": 1.0
+      }
+    ],
+    "challenge_table": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_when_confident": 0.8833,
+        "accuracy_when_flagged_low": null
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.95,
+        "accuracy_when_confident": 0.9123,
+        "accuracy_when_flagged_low": 0.3333
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.9333,
+        "accuracy_when_confident": 0.9286,
+        "accuracy_when_flagged_low": 0.25
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.8667,
+        "accuracy_when_confident": 0.9615,
+        "accuracy_when_flagged_low": 0.375
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.8167,
+        "accuracy_when_confident": 0.9796,
+        "accuracy_when_flagged_low": 0.4545
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.7,
+        "accuracy_when_confident": 0.9762,
+        "accuracy_when_flagged_low": 0.6667
+      }
+    ]
+  },
+  "challenge_errors": [
+    {
+      "text": "pankhay ka regulator kaam nahi kar raha",
+      "true": "electrician",
+      "predicted": "plumber",
+      "confidence": 0.8383
+    },
+    {
+      "text": "need to change the old iron pipes to PPR",
+      "true": "plumber",
+      "predicted": "acTechnician",
+      "confidence": 0.5147
+    },
+    {
+      "text": "install a mixer in the bathroom",
+      "true": "plumber",
+      "predicted": "electrician",
+      "confidence": 0.4069
+    },
+    {
+      "text": "the air conditioner smells like burning plastic and won't cool",
+      "true": "acTechnician",
+      "predicted": "electrician",
+      "confidence": 0.6776
+    },
+    {
+      "text": "AC ka bahar wala pankha nahi ghoomta",
+      "true": "acTechnician",
+      "predicted": "electrician",
+      "confidence": 0.5668
+    },
+    {
+      "text": "the dining chair joints are coming apart",
+      "true": "carpenter",
+      "predicted": "plumber",
+      "confidence": 0.3685
+    },
+    {
+      "text": "naya wardrobe banwana hai",
+      "true": "carpenter",
+      "predicted": "plumber",
+      "confidence": 0.3357
+    }
+  ],
+  "example_predictions": [
+    {
+      "category_id": "electrician",
+      "category_label": "Electrician",
+      "confidence": 0.9874,
+      "low_confidence": false,
+      "probabilities": [
+        {
+          "category_id": "electrician",
+          "category_label": "Electrician",
+          "probability": 0.9874
+        },
+        {
+          "category_id": "plumber",
+          "category_label": "Plumber",
+          "probability": 0.006
+        },
+        {
+          "category_id": "acTechnician",
+          "category_label": "AC Technician",
+          "probability": 0.0043
+        },
+        {
+          "category_id": "carpenter",
+          "category_label": "Carpenter",
+          "probability": 0.0024
+        }
+      ],
+      "explanation": {
+        "top_terms": [
+          {
+            "term": "pankha",
+            "weight": 0.6821
+          },
+          {
+            "term": "chal",
+            "weight": 0.3421
+          },
+          {
+            "term": "chal raha",
+            "weight": 0.3421
+          },
+          {
+            "term": "pankha nahi",
+            "weight": 0.3166
+          },
+          {
+            "term": "nahi chal",
+            "weight": 0.2196
+          }
+        ],
+        "word_evidence_share": 0.427,
+        "known_word_features": 7,
+        "method": "linear contribution: tfidf value x (class coefficient - mean coefficient)"
+      },
+      "model_version": "1.0.0"
+    },
+    {
+      "category_id": "acTechnician",
+      "category_label": "AC Technician",
+      "confidence": 0.9836,
+      "low_confidence": false,
+      "probabilities": [
+        {
+          "category_id": "acTechnician",
+          "category_label": "AC Technician",
+          "probability": 0.9836
+        },
+        {
+          "category_id": "plumber",
+          "category_label": "Plumber",
+          "probability": 0.0112
+        },
+        {
+          "category_id": "carpenter",
+          "category_label": "Carpenter",
+          "probability": 0.0036
+        },
+        {
+          "category_id": "electrician",
+          "category_label": "Electrician",
+          "probability": 0.0015
+        }
+      ],
+      "explanation": {
+        "top_terms": [
+          {
+            "term": "ac",
+            "weight": 1.0935
+          },
+          {
+            "term": "the ac",
+            "weight": 0.3458
+          },
+          {
+            "term": "unit",
+            "weight": 0.3225
+          },
+          {
+            "term": "ac indoor",
+            "weight": 0.2153
+          },
+          {
+            "term": "indoor",
+            "weight": 0.2153
+          }
+        ],
+        "word_evidence_share": 0.5416,
+        "known_word_features": 12,
+        "method": "linear contribution: tfidf value x (class coefficient - mean coefficient)"
+      },
+      "model_version": "1.0.0"
+    },
+    {
+      "category_id": "electrician",
+      "category_label": "Electrician",
+      "confidence": 0.9545,
+      "low_confidence": false,
+      "probabilities": [
+        {
+          "category_id": "electrician",
+          "category_label": "Electrician",
+          "probability": 0.9545
+        },
+        {
+          "category_id": "plumber",
+          "category_label": "Plumber",
+          "probability": 0.0293
+        },
+        {
+          "category_id": "carpenter",
+          "category_label": "Carpenter",
+          "probability": 0.0118
+        },
+        {
+          "category_id": "acTechnician",
+          "category_label": "AC Technician",
+          "probability": 0.0044
+        }
+      ],
+      "explanation": {
+        "top_terms": [
+          {
+            "term": "socket",
+            "weight": 0.4784
+          },
+          {
+            "term": "sparking",
+            "weight": 0.2329
+          },
+          {
+            "term": "is sparking",
+            "weight": 0.2329
+          },
+          {
+            "term": "socket near",
+            "weight": 0.2114
+          },
+          {
+            "term": "the",
+            "weight": 0.0177
+          }
+        ],
+        "word_evidence_share": 0.3249,
+        "known_word_features": 11,
+        "method": "linear contribution: tfidf value x (class coefficient - mean coefficient)"
+      },
+      "model_version": "1.0.0"
+    },
+    {
+      "category_id": "carpenter",
+      "category_label": "Carpenter",
+      "confidence": 0.9905,
+      "low_confidence": false,
+      "probabilities": [
+        {
+          "category_id": "carpenter",
+          "category_label": "Carpenter",
+          "probability": 0.9905
+        },
+        {
+          "category_id": "acTechnician",
+          "category_label": "AC Technician",
+          "probability": 0.0039
+        },
+        {
+          "category_id": "electrician",
+          "category_label": "Electrician",
+          "probability": 0.0038
+        },
+        {
+          "category_id": "plumber",
+          "category_label": "Plumber",
+          "probability": 0.0017
+        }
+      ],
+      "explanation": {
+        "top_terms": [
+          {
+            "term": "door",
+            "weight": 1.6156
+          },
+          {
+            "term": "bedroom",
+            "weight": 0.0883
+          },
+          {
+            "term": "the bedroom",
+            "weight": 0.0331
+          }
+        ],
+        "word_evidence_share": 0.4113,
+        "known_word_features": 4,
+        "method": "linear contribution: tfidf value x (class coefficient - mean coefficient)"
+      },
+      "model_version": "1.0.0"
+    },
+    {
+      "category_id": "carpenter",
+      "category_label": "Carpenter",
+      "confidence": 0.8984,
+      "low_confidence": false,
+      "probabilities": [
+        {
+          "category_id": "carpenter",
+          "category_label": "Carpenter",
+          "probability": 0.8984
+        },
+        {
+          "category_id": "plumber",
+          "category_label": "Plumber",
+          "probability": 0.06
+        },
+        {
+          "category_id": "electrician",
+          "category_label": "Electrician",
+          "probability": 0.0338
+        },
+        {
+          "category_id": "acTechnician",
+          "category_label": "AC Technician",
+          "probability": 0.0078
+        }
+      ],
+      "explanation": {
+        "top_terms": [
+          {
+            "term": "broken",
+            "weight": 0.4031
+          },
+          {
+            "term": "is broken",
+            "weight": 0.3023
+          }
+        ],
+        "word_evidence_share": 0.2853,
+        "known_word_features": 4,
+        "method": "linear contribution: tfidf value x (class coefficient - mean coefficient)"
+      },
+      "model_version": "1.0.0"
+    }
+  ]
+}
